@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+  <link rel="stylesheet" href="css/Quizz.css">
+    <script>
+  var pontos = sessionStorage.getItem('varPontos')
+    var tempo = 0
+function quiz(num) {
+switch(num) {
+case 1:
+alert("Resposta certa!")
+pontos = parseInt(pontos) + 1
+break;
+
+
+default:alert("Resposta errada, talvez você não seja tão fã de roblox assim...")
+}
+sessionStorage.setItem('varPontos', pontos)
+
+if (pontos <= 2) {
+  window.location.href = "Exterminio.html"
+}
+
+else if (pontos >= 3 && pontos < 6) {
+  window.location.href = "FinalMedio.html"
+}
+
+
+else {
+window.location.href = "FinalFeliz.html"
+}
+}
+
+function formatarTempo(tempo) {
+let horas = Math.floor(tempo / 3600);
+let minutos = Math.floor((tempo % 3600) / 60);
+let segundos = tempo % 60;
+return `${String(horas).padStart(2, '0')}:${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`
+
+}
+
+function cronometro() {
+  tempo++;
+  document.getElementById('display').innerText = formatarTempo(tempo)
+  if (tempo>=15) {
+  alert("Seu tempo acabou")
+  tempo = 0
+  sessionStorage.setItem('varpontos', pontos)
+  window.location.href= "Pagina7.html"
+}
+}
+
+setInterval(cronometro, 1000) // Atualiza a cada 1 segundo [2]
+
+
+  </script>
+  </head>
+<body>
+      <header class="Header1"><h1><a href="index.html">RobloQuiz       <img class="logo" src="/Imagens/hd-new-roblox-logo-icon-png-7017516947874640u7jdms7jd-removebg-preview.png"></a></h1> </header>
+
+
+    <div class="Quiz">
+           <h3>Pergunta 07</h3>
+        <h2>Qual o nome da antiga moeda grátis do Roblox?</h2>
+<img src="https://static.wixstatic.com/media/0a4a01_a0e84b3fa2004f86a1a44decb9cb6462~mv2.webp/v1/fill/w_568,h_320,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/0a4a01_a0e84b3fa2004f86a1a44decb9cb6462~mv2.webp" alt="">
+    <div onclick="quiz(1)" class="resposta"><h3>Tix / Tickets</h3></div>
+    <div onclick="quiz(2)" class="resposta"><h3>Robux 2</h3></div>
+    <div onclick="quiz(3)" class="resposta"><h3>MineCoins</h3></div>
+    <div onclick="quiz(4)" class="resposta"><h3>Dolla Dolla</h3></div>
+    
+    </div>
+
+
+    <footer class="Footer1">  &copy; Colios Entrerprise. Todos os direitos reservados   </footer>
+
+</body>
+</html>

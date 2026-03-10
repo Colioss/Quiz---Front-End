@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+  <link rel="stylesheet" href="css/Quizz.css">
+  <script>
+    var pontos = 0
+    var tempo = 0
+function quiz(num) {
+switch(num) {
+case 1:
+alert("Resposta certa!")
+pontos = parseInt(pontos) + 1
+break;
+
+
+default:alert("Resposta errada, talvez você não seja tão fã de roblox assim...")
+}
+sessionStorage.setItem('varPontos', pontos)
+window.location.href = "Pagina2.html"
+}
+
+
+function formatarTempo(tempo) {
+let horas = Math.floor(tempo / 3600);
+let minutos = Math.floor((tempo % 3600) / 60);
+let segundos = tempo % 60;
+return `${String(horas).padStart(2, '0')}:${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`
+
+}
+
+function cronometro() {
+  tempo++;
+  document.getElementById('display').innerText = formatarTempo(tempo)
+  if (tempo>=15) {
+  alert("Seu tempo acabou")
+  tempo = 0
+  sessionStorage.setItem('varpontos', pontos)
+  window.location.href= "Pagina2.html"
+}
+}
+
+setInterval(cronometro, 1000) // Atualiza a cada 1 segundo [2]
+
+  </script>
+  </head>
+<body>
+      <header class="Header1"><h1><a href="index.html">RobloQuiz       <img class="logo" src="/Imagens/hd-new-roblox-logo-icon-png-7017516947874640u7jdms7jd-removebg-preview.png"></a></h1> </header>
+
+
+    <div class="Quiz">
+      <h3>Pergunta 01</h3>
+        <h2>Quem Criou o Roblox?</h2>
+
+<img src="https://img.elo7.com.br/product/zoom/3B1A92A/painel-roblox-g-frete-gratis-painel-impresso.jpg" alt="">
+    <div onclick="quiz(1)" class="resposta"><h3>David Baszucki e Erik Cassel</h3></div>
+    <div onclick="quiz(2)" class="resposta"><h3>Maxymiller</h3></div>
+    <div onclick="quiz(3)" class="resposta"><h3>Bill Gates</h3></div>
+    <div onclick="quiz(4)" class="resposta"><h3>Nikolas Tesla</h3></div>
+
+    <span id="display">00:00:00</span>
+    
+    </div>
+
+
+    <footer class="Footer1">  &copy; Colios Entrerprise. Todos os direitos reservados   </footer>
+
+</body>
+</html>
